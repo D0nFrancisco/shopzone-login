@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión — ShopZone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; }
+        .card { border: none; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+        .btn-shopzone { background: linear-gradient(135deg, #e94560, #c62a47); border: none; }
+        .btn-shopzone:hover { background: linear-gradient(135deg, #c62a47, #a01f38); }
+        .brand-logo { font-size: 2rem; font-weight: 800; color: #e94560; letter-spacing: -1px; }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center">
+
+<div class="container" style="max-width: 440px;">
+
+    <!-- Logo -->
+    <div class="text-center mb-4">
+        <div class="brand-logo"><i class="bi bi-bag-heart-fill"></i> ShopZone</div>
+        <p class="text-white-50 mt-1">Tienda Virtual — UTS 2025</p>
+    </div>
+
+    <div class="card p-4">
+
+        <h5 class="fw-bold mb-1 text-center">Iniciar Sesión</h5>
+        <p class="text-muted text-center small mb-4">Ingresa tu correo y contraseña</p>
+
+        <!-- Mensaje de éxito al registrarse -->
+        <div th:if="${registroExitoso}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <span th:text="${registroExitoso}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Error de credenciales (Spring Security pasa ?error=true) -->
+        <div th:if="${errorMsg}" class="alert alert-danger" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <span th:text="${errorMsg}"></span>
+        </div>
+
+        <!-- Mensaje de logout -->
+        <div th:if="${logoutMsg}" class="alert alert-info" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            <span th:text="${logoutMsg}"></span>
+        </div>
+
+        <!--
+            FORMULARIO DE LOGIN
+            action="/login"    → Spring Security intercepta este POST (configurado en SecurityConfig)
+            th:action="@{/login}" → Thymeleaf genera la URL con context path correcto
+        -->
+        <form th:action="@{/login}" method="post">
+
+            <!-- Token CSRF — Spring Security lo requiere en todos los POST -->
+            <!-- Thymeleaf lo agrega automáticamente con th:action -->
+
+            <div class="mb-3">
+                <label for="correo" class="form-label fw-semibold">
+                    <i class="bi bi-envelope me-1"></i>Correo electrónico
+                </label>
+                <input type="email"
+                       id="correo"
+                       name="correo"
+                       class="form-control form-control-lg"
+                       placeholder="tucorreo@email.com"
+                       required autofocus>
+                <!--
+                    name="correo" coincide con usernameParameter("correo")
+                    en SecurityConfig.formLogin()
+                -->
+            </div>
+
+            <div class="mb-4">
+                <label for="contrasena" class="form-label fw-semibold">
+                    <i class="bi bi-lock me-1"></i>Contraseña
+                </label>
+                <input type="password"
+                       id="contrasena"
+                       name="contrasena"
+                       class="form-control form-control-lg"
+                       placeholder="••••••••"
+                       required>
+                <!--
+                    name="contrasena" coincide con passwordParameter("contrasena")
+                    en SecurityConfig.formLogin()
+                -->
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-shopzone btn-lg text-white fw-semibold">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Ingresar
+                </button>
+            </div>
+
+        </form>
+
+        <hr class="my-4">
+
+        <p class="text-center text-muted mb-0">
+            ¿Aún no tienes cuenta?
+            <a th:href="@{/registro}" class="text-decoration-none fw-semibold" style="color:#e94560;">
+                Regístrate gratis
+            </a>
+        </p>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

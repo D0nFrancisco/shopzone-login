@@ -1,0 +1,9 @@
+/home/frankpc/Descargas/shopzone-login/src/main/java/com/shopzone/controller/ClienteController.java
+/home/frankpc/Descargas/shopzone-login/src/main/java/com/shopzone/controller/AdminController.java
+/home/frankpc/Descargas/shopzone-login/src/main/java/com/shopzone/service/UsuarioService.java
+/home/frankpc/Descargas/shopzone-login/src/main/java/com/shopzone/config/SecurityConfig.java
+/home/frankpc/Descargas/shopzone-login/src/main/java/com/shopzone/service/UsuarioDetailsService.java
+/home/frankpc/Descargas/shopzone-login/src/main/java/com/shopzone/controller/AuthController.java
+/home/frankpc/Descargas/shopzone-login/src/main/java/com/shopzone/model/Usuario.java
+/home/frankpc/Descargas/shopzone-login/src/main/java/com/shopzone/ShopZoneApplication.java
+/home/frankpc/Descargas/shopzone-login/src/main/java/com/shopzone/repository/UsuarioRepository.java

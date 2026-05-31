@@ -1,0 +1,9 @@
+com/shopzone/model/Usuario.class
+com/shopzone/controller/ClienteController.class
+com/shopzone/controller/AdminController.class
+com/shopzone/service/UsuarioService.class
+com/shopzone/repository/UsuarioRepository.class
+com/shopzone/controller/AuthController.class
+com/shopzone/service/UsuarioDetailsService.class
+com/shopzone/config/SecurityConfig.class
+com/shopzone/ShopZoneApplication.class

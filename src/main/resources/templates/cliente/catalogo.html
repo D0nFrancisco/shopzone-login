@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo — ShopZone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .navbar-shopzone { background: linear-gradient(135deg, #1a1a2e, #0f3460); }
+        .brand-logo { color: #e94560; font-weight: 800; font-size: 1.4rem; }
+    </style>
+</head>
+<body style="background:#f8f9fa;">
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark navbar-shopzone px-4 py-3">
+    <span class="brand-logo"><i class="bi bi-bag-heart-fill"></i> ShopZone</span>
+
+    <div class="d-flex align-items-center gap-3">
+        <!-- Muestra el correo del usuario autenticado -->
+        <span class="text-white-50 small">
+            <i class="bi bi-person-circle me-1"></i>
+            <span sec:authentication="name">usuario</span>
+        </span>
+        <span class="badge bg-primary">
+            <i class="bi bi-person me-1"></i>Cliente
+        </span>
+
+        <!-- Botón de logout -->
+        <form th:action="@{/logout}" method="post" class="mb-0">
+            <button type="submit" class="btn btn-sm btn-outline-light">
+                <i class="bi bi-box-arrow-right me-1"></i>Salir
+            </button>
+        </form>
+    </div>
+</nav>
+
+<!-- Contenido -->
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">¡Bienvenido a ShopZone!</h2>
+        <p class="text-muted">
+            Has iniciado sesión correctamente como
+            <strong th:text="${correoUsuario}">cliente</strong>.
+        </p>
+    </div>
+
+    <div class="alert alert-success text-center shadow-sm">
+        <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+        <strong>Login con Spring Security funcionando correctamente.</strong><br>
+        <small>Aquí se integrará el catálogo de productos del proyecto ShopZone (RF-05 a RF-08).</small>
+    </div>
+
+    <!-- Tarjetas de módulos pendientes -->
+    <div class="row g-4 mt-2">
+        <div class="col-md-4">
+            <div class="card text-center p-4 shadow-sm border-0">
+                <i class="bi bi-grid-3x3-gap-fill text-primary mb-3" style="font-size:3rem;"></i>
+                <h6 class="fw-bold">Catálogo de Productos</h6>
+                <p class="text-muted small">RF-05, RF-06, RF-07, RF-08</p>
+                <span class="badge bg-warning text-dark">Próximo módulo</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-4 shadow-sm border-0">
+                <i class="bi bi-cart3 text-success mb-3" style="font-size:3rem;"></i>
+                <h6 class="fw-bold">Carrito de Compras</h6>
+                <p class="text-muted small">RF-09 al RF-13</p>
+                <span class="badge bg-warning text-dark">Próximo módulo</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-4 shadow-sm border-0">
+                <i class="bi bi-bag-check text-danger mb-3" style="font-size:3rem;"></i>
+                <h6 class="fw-bold">Mis Pedidos</h6>
+                <p class="text-muted small">RF-14 al RF-17</p>
+                <span class="badge bg-warning text-dark">Próximo módulo</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

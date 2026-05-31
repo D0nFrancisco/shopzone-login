@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro — ShopZone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; }
+        .card { border: none; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+        .btn-shopzone { background: linear-gradient(135deg, #e94560, #c62a47); border: none; }
+        .btn-shopzone:hover { background: linear-gradient(135deg, #c62a47, #a01f38); }
+        .brand-logo { font-size: 1.8rem; font-weight: 800; color: #e94560; }
+        .is-invalid-custom { border-color: #dc3545 !important; }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center py-5">
+
+<div class="container" style="max-width: 560px;">
+
+    <div class="text-center mb-4">
+        <div class="brand-logo"><i class="bi bi-bag-heart-fill"></i> ShopZone</div>
+        <p class="text-white-50 mt-1">Crea tu cuenta gratis</p>
+    </div>
+
+    <div class="card p-4">
+
+        <h5 class="fw-bold mb-4 text-center">Registro de Cliente</h5>
+
+        <!-- Error correo duplicado -->
+        <div th:if="${errorCorreo}" class="alert alert-danger" role="alert">
+            <i class="bi bi-x-circle-fill me-2"></i>
+            <span th:text="${errorCorreo}"></span>
+        </div>
+
+        <!-- Error contraseña corta -->
+        <div th:if="${errorContrasena}" class="alert alert-warning" role="alert">
+            <i class="bi bi-shield-exclamation me-2"></i>
+            <span th:text="${errorContrasena}"></span>
+        </div>
+
+        <!--
+            th:object="${usuario}"   → vincula el formulario con el objeto Usuario
+            th:action="@{/registro}" → envía POST a /registro
+            th:field="*{campo}"      → vincula cada input con el campo del objeto
+        -->
+        <form th:action="@{/registro}" th:object="${usuario}" method="post">
+
+            <div class="row g-3">
+
+                <!-- Nombre -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">
+                        <i class="bi bi-person me-1"></i>Nombre *
+                    </label>
+                    <input type="text"
+                           th:field="*{nombre}"
+                           th:class="${#fields.hasErrors('nombre')} ? 'form-control is-invalid' : 'form-control'"
+                           placeholder="Tu nombre">
+                    <!-- Muestra errores de validación del campo -->
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}"
+                         th:errors="*{nombre}"></div>
+                </div>
+
+                <!-- Apellido -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">
+                        <i class="bi bi-person me-1"></i>Apellido *
+                    </label>
+                    <input type="text"
+                           th:field="*{apellido}"
+                           th:class="${#fields.hasErrors('apellido')} ? 'form-control is-invalid' : 'form-control'"
+                           placeholder="Tu apellido">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('apellido')}"
+                         th:errors="*{apellido}"></div>
+                </div>
+
+                <!-- Correo -->
+                <div class="col-12">
+                    <label class="form-label fw-semibold">
+                        <i class="bi bi-envelope me-1"></i>Correo electrónico *
+                    </label>
+                    <input type="email"
+                           th:field="*{correo}"
+                           th:class="${#fields.hasErrors('correo')} ? 'form-control is-invalid' : 'form-control'"
+                           placeholder="tucorreo@email.com">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('correo')}"
+                         th:errors="*{correo}"></div>
+                </div>
+
+                <!-- Contraseña -->
+                <div class="col-12">
+                    <label class="form-label fw-semibold">
+                        <i class="bi bi-lock me-1"></i>Contraseña * <small class="text-muted">(mínimo 8 caracteres)</small>
+                    </label>
+                    <input type="password"
+                           th:field="*{contrasena}"
+                           th:class="${#fields.hasErrors('contrasena')} ? 'form-control is-invalid' : 'form-control'"
+                           placeholder="••••••••">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('contrasena')}"
+                         th:errors="*{contrasena}"></div>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">
+                        <i class="bi bi-phone me-1"></i>Teléfono
+                    </label>
+                    <input type="tel"
+                           th:field="*{telefono}"
+                           class="form-control"
+                           placeholder="300 000 0000">
+                </div>
+
+                <!-- Dirección -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">
+                        <i class="bi bi-geo-alt me-1"></i>Dirección
+                    </label>
+                    <input type="text"
+                           th:field="*{direccion}"
+                           class="form-control"
+                           placeholder="Calle 1 # 2-3, Bucaramanga">
+                </div>
+
+            </div>
+
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-shopzone btn-lg text-white fw-semibold">
+                    <i class="bi bi-person-plus me-2"></i>Crear mi cuenta
+                </button>
+            </div>
+
+        </form>
+
+        <hr class="my-4">
+
+        <p class="text-center text-muted mb-0">
+            ¿Ya tienes cuenta?
+            <a th:href="@{/login}" class="text-decoration-none fw-semibold" style="color:#e94560;">
+                Inicia sesión
+            </a>
+        </p>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
