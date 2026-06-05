@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle — ShopZone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .navbar-shopzone { background: linear-gradient(135deg, #1a1a2e, #0f3460); }
+        .brand-logo { color: #e94560; font-weight: 800; }
+        .precio { color: #e94560; font-weight: 700; font-size: 1.8rem; }
+    </style>
+</head>
+<body style="background:#f8f9fa;">
+<nav class="navbar navbar-dark navbar-shopzone px-4 py-3">
+    <span class="brand-logo fs-4"><i class="bi bi-bag-heart-fill"></i> ShopZone</span>
+    <div class="d-flex gap-2">
+        <a th:href="@{/cliente/catalogo}" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Catálogo</a>
+        <a th:href="@{/cliente/carrito}" class="btn btn-outline-light btn-sm"><i class="bi bi-cart3"></i> Carrito</a>
+        <form th:action="@{/logout}" method="post" class="mb-0">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Salir</button>
+        </form>
+    </div>
+</nav>
+<div class="container py-5" style="max-width:700px;">
+    <div class="card shadow-sm border-0 p-4">
+        <h3 class="fw-bold" th:text="${producto.nombre}"></h3>
+        <p class="text-muted" th:text="${producto.descripcion}"></p>
+        <div class="precio mb-1" th:text="'$' + ${#numbers.formatDecimal(producto.precio, 0, 'COMMA', 0, 'POINT')}"></div>
+        <small class="text-muted">Stock disponible: <span th:text="${producto.stock}"></span></small>
+        <hr>
+        <form th:action="@{/cliente/carrito/agregar}" method="post" class="d-flex gap-3 align-items-end">
+            <input type="hidden" name="idProducto" th:value="${producto.idProducto}">
+            <div>
+                <label class="form-label fw-semibold">Cantidad</label>
+                <input type="number" name="cantidad" value="1" min="1" th:max="${producto.stock}" class="form-control" style="width:100px;">
+            </div>
+            <button type="submit" class="btn btn-danger"><i class="bi bi-cart-plus me-1"></i>Agregar al carrito</button>
+        </form>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

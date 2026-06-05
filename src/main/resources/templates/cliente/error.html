@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Error — ShopZone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #1a1a2e, #0f3460); min-height: 100vh; }
+        .brand-logo { color: #e94560; font-weight: 800; font-size: 2rem; }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center text-white">
+<div class="text-center">
+    <div class="brand-logo mb-3"><i class="bi bi-bag-heart-fill"></i> ShopZone</div>
+    <h1 class="display-1 fw-bold" style="color:#e94560;" th:text="${status}">404</h1>
+    <h4 class="mb-3" th:text="${error}">Pagina no encontrada</h4>
+    <p class="text-white-50" th:text="${message}"></p>
+    <a href="/cliente/catalogo" class="btn btn-danger mt-3">
+        <i class="bi bi-house me-2"></i>Volver al inicio
+    </a>
+</div>
+</body>
+</html>
